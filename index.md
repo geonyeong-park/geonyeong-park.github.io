@@ -19,6 +19,7 @@ My research focuses on diffusion models and their applications, including multi-
 
 ## News
 
+- **[Jun. 2026]** One paper ([MeshReGen](https://geonyeong-park.github.io/meshregen/)) accepted at ECCV 2026.
 - **[Feb. 2026]** One paper ([WorldGen](https://arxiv.org/abs/2511.16825)) accepted at CVPR 2026.
 - **[Nov. 2025]** One paper ([DreamMakeup](https://arxiv.org/abs/2510.10918)) accepted at WACV 2026.
 - **[Jun. 2025]** One paper ([Inference-time distillation](https://arxiv.org/abs/2412.08871)) accepted at ICCV 2025.
