@@ -19,6 +19,7 @@ My research focuses on diffusion models and their applications, including multi-
 
 ## News
 
+- **[Dec. 2026]** [Seoul World Model 2](https://seoul-world-model-2.github.io/) is available on [arXiv](https://arxiv.org/abs/2612.05086). An agentic world simulator that plans and generates what-if events in a real city, from street level to aerial views.
 - **[Jun. 2026]** One paper ([MeshReGen](https://geonyeong-park.github.io/meshregen/)) accepted at ECCV 2026.
 - **[Feb. 2026]** One paper ([WorldGen](https://arxiv.org/abs/2511.16825)) accepted at CVPR 2026.
 - **[Nov. 2025]** One paper ([DreamMakeup](https://arxiv.org/abs/2510.10918)) accepted at WACV 2026.

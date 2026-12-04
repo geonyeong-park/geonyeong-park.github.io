@@ -1,5 +1,13 @@
 main:
 
+  - title: "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky"
+    authors: <strong>Geon Yeong Park</strong>, Gayoung Lee, Jungho Lee, Minhyeok Heo, Minkyung Kwon, Hyunwook Choi, Junho Kim, Jong Chul Ye, Sujung Kim, Jin-Hwa Kim
+    conference: Preprint, 2026
+    image: ./assets/img/swm2.gif
+    pdf: https://arxiv.org/abs/2612.05086
+    page: https://seoul-world-model-2.github.io/
+    code: https://github.com/naver-ai/seoul-world-model-2
+
   - title: "FlowLong: Inference-time Long Video Generation via Manifold-constrained Tweedie Matching"
     authors: Jangho Park*, <strong>Geon Yeong Park*</strong>, Gihyun Kwon, Jong Chul Ye
     conference: Preprint, 2026
