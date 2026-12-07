@@ -85,7 +85,7 @@
     <div class="pubs">
     {% for p in site.data.publications.main %}
       <article class="pub reveal">
-        <img src="{{ p.image }}" alt="{{ p.title | escape }}" loading="lazy">
+        <div class="th"><img src="{{ p.image }}" alt="{{ p.title | escape }}" loading="lazy"></div>
         <div class="pb">
           <h3 class="t">{% if p.selected %}{{ star }}{% endif %}{{ p.title }}</h3>
           <div class="a">{{ p.authors | replace: '<strong>', '<b class="me">' | replace: '</strong>', '</b>' }}</div>
