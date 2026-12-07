@@ -1,123 +1,106 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
-  <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  {% capture desc %}{{ site.title }}, {{ site.position }} at {{ site.affiliation }}. Research on controllable diffusion models and world models.{% endcapture %}
+  <meta name="description" content="{{ desc }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:image" content="{{ site.avatar }}">
+  <link rel="icon" href="{{ site.favicon }}" type="image/png">
+  <!-- theme: the visitor's saved choice, else the system setting; set before paint -->
+  <script>(()=>{let t=null;try{t=localStorage.getItem("theme")}catch(e){}const m=matchMedia("(prefers-color-scheme: dark)");document.documentElement.dataset.theme=t||(m.matches?"dark":"light");m.addEventListener("change",e=>{let s=null;try{s=localStorage.getItem("theme")}catch(_){}if(!s)document.documentElement.dataset.theme=e.matches?"dark":"light"})})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="./assets/css/home.css">
+</head>
+<body>
+{% assign news_shown = 5 %}
+{% capture star %}<svg class="star" viewBox="0 0 16 16" role="img" aria-label="Selected"><path fill="currentColor" d="M8 .95 9.79 6.08 15.23 6.2 10.9 9.49 12.47 14.7 8 11.6 3.53 14.7 5.1 9.49.77 6.2 6.21 6.08Z"/></svg>{% endcapture %}
+{% capture medal %}<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="10" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 6.2 4 1.5h3l1 3M10.5 6.2 12 1.5H9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>{% endcapture %}
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Sections">
+  <div class="s"><a href="#about" class="cur">About</a><a href="#news">News</a><a href="#pubs">Publications</a></div>
+  <button class="tg" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+    <svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</nav>
 
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
-    {% if site.keywords %}
-    <meta name="keywords" content="{{ site.keywords }}">
-    {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
-    {% endif %}
-
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
-
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
-
-    {% if site.font == "Sans Serif" %}
-    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
-    {% endif %}
-    {% if site.auto_dark_mode %}
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
-    <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
-    {% endif %}
-
-  </head>
-  <body>
-    <div class="wrapper">
-      <header>
-        
-        {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
-        {% endif %}
-
-        <h1>{{ site.title }}</h1>
-
-        {% if site.position %}
-        <position style="font-size:1.10rem;">{{ site.position }}</position>
-        <br>
-        {% endif %}
-        {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
-        <br>
-        {% endif %}
-        {% if site.email %}
-        <email>{{ site.email }}</email>
-        {% endif %}
-
-        <br>
-        <br>
-        <div class="social-icons">
-        {% if site.google_scholar %}
-        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        {% endif %}
-
-        {% if site.cv_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.cv_link }}">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-        </a>
-        {% endif %}
-
-        {% if site.github_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}">
-          <i class="fab fa-github"></i>
-        </a>
-        {% endif %}
-
-        {% if site.linkedin %}
-        <a style="margin: 0 5px 0 0" href="{{ site.linkedin }}">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        {% endif %}
-
-        {% if site.twitter %}
-        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
-          <i class="fab fa-twitter"></i>
-        </a>
-        {% endif %}
-        </div>
-        <br>
-
-      </header>
-      <section>
-
-      {{ content }}
-
-      <br>
-
-      {% if site.enable_footnote %}
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.</small></p>
-      {% endif %}
-
-      </section>
-      <footer>
-        
-      </footer>
+<main id="main">
+  <section class="hero" id="about">
+    <div>
+      <h1 class="hn">{{ site.title }}</h1>
+      <p class="sub">{{ site.position }} at {{ site.affiliation }}.<br>Controllable diffusion models and world models.</p>
+      <div class="soc">
+        {% if site.google_scholar %}<a href="{{ site.google_scholar }}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5 0 6l8 4.5 6.5-3.66V11H16V6L8 1.5zM3.5 8.6v2.6C4.6 12.6 6.2 13.5 8 13.5s3.4-.9 4.5-2.3V8.6L8 11.1 3.5 8.6z"/></svg>Scholar</a>{% endif %}
+        {% if site.github_link %}<a href="{{ site.github_link }}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>{% endif %}
+        {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.63 1H2.37C1.61 1 1 1.61 1 2.37v11.26C1 14.39 1.61 15 2.37 15h11.26c.76 0 1.37-.61 1.37-1.37V2.37C15 1.61 14.39 1 13.63 1zM5.2 12.93H3.12V6.25H5.2v6.68zM4.16 5.34a1.2 1.2 0 1 1 0-2.41 1.2 1.2 0 0 1 0 2.41zm8.77 7.59h-2.07V9.68c0-.78-.02-1.77-1.08-1.77-1.08 0-1.25.84-1.25 1.71v3.31H6.46V6.25h1.99v.91h.03c.28-.52.95-1.08 1.96-1.08 2.1 0 2.49 1.38 2.49 3.18v3.67z"/></svg>LinkedIn</a>{% endif %}
+        {% if site.twitter %}<a href="{{ site.twitter }}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.16 1.5h2.24L9.5 7.1l5.76 7.4h-4.5L7.23 9.94 3.2 14.5H.96l5.24-5.99L.7 1.5h4.62l3.19 4.2zm-.79 11.7h1.24L4.68 2.75H3.35z"/></svg>X</a>{% endif %}
+        {% if site.cv_link %}<a href="{{ site.cv_link }}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3 M5.75 8.25h4.5 M5.75 11h4.5"/></svg>CV</a>{% endif %}
+      </div>
+      {% if site.email %}<div class="mail mono">{{ site.email }}</div>{% endif %}
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    {% if site.google_analytics %}
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-      ga('create', '{{ site.google_analytics }}', 'auto');
-      ga('send', 'pageview');
-    </script>
+    <img src="{{ site.avatar }}" alt="Portrait of {{ site.title }}">
+  </section>
+
+  <div class="about box reveal">{{ content }}</div>
+
+  <section>
+    <h2>Experience</h2>
+    <ul class="exp">
+    {% for e in site.data.experience %}
+      <li><div class="o"><b>{{ e.org }}</b><span class="r">{{ e.role }}</span>{% if e.note %}<span class="x">{{ e.note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}</div><span class="d">{{ e.dates | replace: ' - ', ' – ' }}</span></li>
+    {% endfor %}
+    </ul>
+  </section>
+
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+    {% for n in site.data.news limit: news_shown %}{% assign parts = n | split: ']** ' %}
+      <li><span class="d">{{ parts[0] | remove: '**[' | remove: '.' }}</span><span class="b">{{ parts[1] | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+    {% endfor %}
+    </ul>
+    {% if site.data.news.size > news_shown %}
+    <details class="more"><summary>Show older news</summary>
+      <ul class="news">
+      {% for n in site.data.news offset: news_shown %}{% assign parts = n | split: ']** ' %}
+        <li><span class="d">{{ parts[0] | remove: '**[' | remove: '.' }}</span><span class="b">{{ parts[1] | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+      {% endfor %}
+      </ul>
+    </details>
     {% endif %}
-  </body>
+  </section>
+
+  <section id="pubs">
+    <h2>Publications</h2>
+    <div class="legend">{{ star }} Selected</div>
+    <div class="pubs">
+    {% for p in site.data.publications.main %}
+      <article class="pub reveal">
+        <img src="{{ p.image }}" alt="{{ p.title | escape }}" loading="lazy">
+        <div class="pb">
+          <h3 class="t">{% if p.selected %}{{ star }}{% endif %}{{ p.title }}</h3>
+          <div class="a">{{ p.authors | replace: '<strong>', '<b class="me">' | replace: '</strong>', '</b>' }}</div>
+          <div class="v"><span class="tag"><span class="tv">{{ p.conference_short | default: p.venue }}</span><span class="ty">{{ p.year }}</span></span>{% if p.conference_short %}<span class="vf">{{ p.venue }}</span>{% endif %}{% if p.notes %}<span class="note">{{ medal }}{{ p.notes }}</span>{% endif %}</div>
+          <div class="l">{% if p.pdf %}<a href="{{ p.pdf }}" target="_blank" rel="noopener">Paper</a>{% endif %}{% if p.page %}<a href="{{ p.page }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if p.code %}<a href="{{ p.code }}" target="_blank" rel="noopener">Code</a>{% endif %}{% if p.news %}<a href="{{ p.news }}" target="_blank" rel="noopener">News</a>{% endif %}{% if p.slides %}<a href="{{ p.slides }}" target="_blank" rel="noopener">Slides</a>{% endif %}{% if p.data %}<a href="{{ p.data }}" target="_blank" rel="noopener">Data</a>{% endif %}</div>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+</main>
+<footer>© {{ site.time | date: '%Y' }} {{ site.title }}</footer>
+
+<script>
+document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rm?el.classList.add('in'):io.observe(el));})();
+</script>
+</body>
 </html>
